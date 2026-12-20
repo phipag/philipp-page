@@ -1,62 +1,34 @@
 import "server-only";
 
-import { faAws, faGithub, faLinkedin, faXTwitter } from "@fortawesome/free-brands-svg-icons";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Image from "next/image";
-import philippPageProfilePicture from "../../public/images/philipp-page.jpeg";
+
+import { SOCIAL_LINKS } from "../lib/social-links";
 
 export default function ContactCard() {
   return (
-    <div className="flex flex-col gap-8 md:flex-row">
-      <Image
-        className="h-60 w-60 rounded-full drop-shadow-md"
-        src={philippPageProfilePicture}
-        alt="Philipp Page picture"
-        placeholder="blur"
-      />
-      <div>
-        <h1 className="text-5xl font-extrabold">
-          Philipp
-          <br />
-          <span className="text-sky-700">Page</span>
-        </h1>
-        <p className="mt-2 md:text-2xl">
-          Senior AI Engineer at{" "}
-          <a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" aria-label="Amazon Web Services">
-            <FontAwesomeIcon className="hover:text-[#ff9900]" icon={faAws} />
+    <ul className="divide-y divide-gray-200">
+      {SOCIAL_LINKS.map((link) => (
+        <li key={link.name}>
+          <a href={link.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5 py-4">
+            <FontAwesomeIcon
+              icon={link.icon}
+              className="w-6 text-xl text-gray-700 transition-colors duration-300 group-hover:text-sky-700"
+            />
+            <span className="text-lg font-medium tracking-[-0.02em] text-black transition-transform duration-200 ease-(--ease-alpine) motion-safe:group-hover:translate-x-1.5 md:text-xl">
+              {link.name}
+            </span>
+            <span className="ml-auto hidden font-mono text-xs tracking-[0.08em] text-gray-600 sm:block">
+              {link.handle}
+            </span>
+            <FontAwesomeIcon
+              icon={faArrowRight}
+              className="-rotate-45 text-sm text-gray-600 transition-all duration-200 ease-(--ease-alpine) group-hover:text-sky-700 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 max-sm:ml-auto"
+            />
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
-        </p>
-        <ul className="text-gray-800">
-          <li>Zurich 🇨🇭</li>
-        </ul>
-        <ul className="flex flex-row gap-x-2 text-2xl text-gray-800">
-          <li>
-            <a
-              href="https://www.linkedin.com/in/philipp-page/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
-            >
-              <FontAwesomeIcon className="hover:text-[#0077B5]" icon={faLinkedin} />
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/phipag" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-              <FontAwesomeIcon className="hover:text-[#333]" icon={faGithub} />
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://twitter.com/PagePhilipp"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X (Twitter) profile"
-            >
-              <FontAwesomeIcon className="hover:text-gray-700" icon={faXTwitter} />
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
+        </li>
+      ))}
+    </ul>
   );
 }

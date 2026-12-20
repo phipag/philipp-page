@@ -1,53 +1,36 @@
-function BulletPoint({ icon }: { readonly icon: React.ReactNode }) {
-  return (
-    <span className="absolute -left-3 flex h-6 w-6 items-center justify-center rounded-full bg-sky-700 ring-8 ring-white">
-      {icon ?? (
-        <svg
-          className="text-gray-50"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="currentColor"
-          viewBox="0 0 20 20"
-        >
-          <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
-        </svg>
-      )}
-    </span>
-  );
-}
-
 export interface TimelineEntryProps {
   readonly title: string;
   readonly date: string;
   readonly children: React.ReactNode;
   readonly current?: boolean;
-  readonly className?: string;
-  readonly icon?: React.ReactNode;
+  readonly icon: React.ReactNode;
 }
 
-export function TimelineEntry({ title, date, children, current, className, icon }: TimelineEntryProps) {
+export function TimelineEntry({ title, date, children, current, icon }: TimelineEntryProps) {
   return (
-    <li className={`ml-6 ${className ?? ""}`}>
-      <BulletPoint icon={icon} />
-      <h3 className="mb-1 flex items-center text-lg font-semibold">
-        {title}
-        {current && (
-          <span className="mr-2 ml-3 rounded-sm bg-sky-700 px-2.5 py-0.5 text-sm font-medium text-gray-50">
-            Current position
-          </span>
-        )}
-      </h3>
-      <time className="mb-2 block text-sm leading-none font-normal text-gray-600">{date}</time>
-      {children}
+    <li className="group/entry grid grid-cols-[auto_1fr] gap-x-3 min-[360px]:gap-x-5 lg:grid-cols-[16rem_auto_1fr] lg:gap-x-8">
+      <span className="col-start-2 row-start-1 flex min-h-8.5 items-center text-sm font-semibold text-gray-700 tabular-nums max-[360px]:tracking-tight lg:col-start-1 lg:justify-end lg:self-start lg:text-right">
+        {date}
+      </span>
+      <div
+        aria-hidden="true"
+        className="relative col-start-1 row-span-2 row-start-1 lg:col-start-2 lg:row-span-1 lg:row-start-1"
+      >
+        <span className="absolute inset-y-0 left-1/2 w-px bg-gray-200 group-last/entry:hidden" />
+        <span
+          className={`relative flex size-8.5 items-center justify-center rounded-full text-[15px] ring-6 ring-white ${current ? "bg-sky-700 text-white" : "border border-gray-200 bg-white text-gray-700"}`}
+        >
+          {icon}
+        </span>
+      </div>
+      <div className="col-start-2 min-w-0 pb-12 group-last/entry:pb-0 lg:col-start-3 lg:row-start-1">
+        <h3 className="text-xl leading-snug font-semibold tracking-[-0.02em] text-black md:text-[1.375rem]">{title}</h3>
+        <div className="mt-3 max-w-2xl">{children}</div>
+      </div>
     </li>
   );
 }
 
-export interface TimelineProps {
-  readonly children: React.ReactNode;
-  readonly className?: string;
-}
-
-export default function Timeline({ children, className }: TimelineProps) {
-  return <ol className={`relative ml-3 border-l border-gray-200 ${className ?? ""}`}>{children}</ol>;
+export default function Timeline({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <ol className="mt-10">{children}</ol>;
 }

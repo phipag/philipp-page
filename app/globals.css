@@ -1,47 +1,30 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
-h3 code {
-  @apply !text-lg md:!text-xl;
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ease-alpine: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-code {
-  @apply text-sm leading-relaxed md:text-base;
+@layer base {
+  html {
+    @apply bg-white text-gray-900 antialiased;
+    scroll-padding-top: 4rem;
+  }
+
+  ::selection {
+    @apply bg-sky-100 text-black;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-sky-600;
+  }
 }
 
-pre {
-  @apply bg-transparent py-4;
-}
+@utility control {
+  @apply inline-flex min-h-10 items-center justify-center rounded-full px-3 text-sm font-medium hover:text-sky-700 focus-visible:text-sky-700 motion-safe:transition-[background-color,color,scale] motion-safe:duration-150 motion-safe:active:scale-95;
 
-pre > code {
-  counter-reset: line;
-}
-
-figure[data-rehype-pretty-code-figure] {
-  @apply rounded-lg border-2 border-gray-100 bg-gray-50;
-}
-
-pre [data-line] {
-  @apply px-2;
-}
-
-code[data-line-numbers] {
-  counter-reset: line;
-}
-
-code[data-line-numbers] > [data-line]::before {
-  counter-increment: line;
-  content: counter(line);
-  @apply mr-4 inline-block w-4 text-right text-gray-500;
-}
-
-[data-highlighted-line] {
-  @apply bg-sky-100;
-}
-
-[data-rehype-pretty-code-title] {
-  @apply rounded-t-lg bg-sky-700 px-3 py-2 text-sm font-semibold text-gray-100;
-}
-[data-rehype-pretty-code-caption] {
-  @apply mt-0 border-t-2 border-gray-100 bg-auto px-3 py-2 text-sm font-medium;
+  &:is(:hover, :focus-visible, :active, [aria-expanded="true"]) {
+    @apply bg-sky-100;
+  }
 }

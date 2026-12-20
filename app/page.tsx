@@ -1,54 +1,32 @@
 import "server-only";
 
-import { faUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Metadata } from "next";
-import PostsOverview from "./blog/components/posts-overview";
 import ContactCard from "./sections/contact-card";
+import Hero from "./sections/hero";
 import Intro from "./sections/intro";
 import RecentExperience from "./sections/recent-experience";
-import { ShowNavBarBelow } from "./sticky-nav";
 
-export const metadata: Metadata = {
-  title: "Home | Philipp Page",
-  description: "My personal website.",
-};
+const HEADING = "text-black text-3xl font-semibold tracking-[-0.035em] md:text-4xl";
+const SECTION = "border-gray-200 border-t py-16 md:py-24";
+const SPLIT_SECTION = `${SECTION} grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10`;
 
 export default function Home() {
   return (
     <>
-      <section className="mt-4 flex justify-center">
-        <ContactCard />
-      </section>
-
-      <ShowNavBarBelow />
-
-      <section className="container mx-auto mt-4 p-4 lg:max-w-(--breakpoint-lg)">
-        <Intro />
-      </section>
-
-      <section className="container mx-auto mt-4 p-4 lg:max-w-(--breakpoint-lg)">
-        <h2 className="text-4xl font-extrabold">My recent experience</h2>
-        <RecentExperience />
-        <div className="mt-4">
-          <a
-            className="inline-block rounded-sm border border-sky-700 p-3 font-medium ring-sky-100 transition-colors hover:bg-gray-100 active:ring-4"
-            href="https://www.linkedin.com/in/philipp-page/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Connect with me on LinkedIn <FontAwesomeIcon icon={faUpRightFromSquare} />
-          </a>
-        </div>
-      </section>
-
-      <section className="container mx-auto my-4 w-full p-4 lg:max-w-(--breakpoint-lg)">
-        <h2 className="text-4xl font-extrabold">Read my thoughts</h2>
-        <p className="mt-4 text-gray-800">
-          I write mostly about technical topics inspired by my life as a software engineer and personal projects.
-        </p>
-        <PostsOverview limit={3} />
-      </section>
+      <Hero />
+      <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
+        <section tabIndex={-1} id="about" className={SPLIT_SECTION}>
+          <h2 className={HEADING}>About me</h2>
+          <Intro />
+        </section>
+        <section tabIndex={-1} id="experience" className={SECTION}>
+          <h2 className={HEADING}>Experience</h2>
+          <RecentExperience />
+        </section>
+        <section tabIndex={-1} id="contact" className={SPLIT_SECTION}>
+          <h2 className={HEADING}>Contact</h2>
+          <ContactCard />
+        </section>
+      </div>
     </>
   );
 }
