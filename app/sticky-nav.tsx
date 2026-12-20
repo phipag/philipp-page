@@ -53,7 +53,7 @@ export default function StickyNav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-white/85 backdrop-blur-lg">
       <nav aria-label="Primary" className="mx-auto flex h-14 max-w-6xl items-center justify-between pr-3 pl-5 md:px-10">
-        <a href="#main" onClick={navigate} className="control -ml-3 text-[15px] font-semibold tracking-tight">
+        <a href="#main" onClick={navigate} className="-ml-3 control text-[15px] font-semibold tracking-tight">
           Philipp&nbsp;<span className="font-medium text-sky-700">Page</span>
         </a>
         <ul className="flex items-center text-gray-700">

@@ -5,40 +5,36 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint app next.config.mjs",
+    "start": "sirv out --host 127.0.0.1",
+    "lint": "oxlint --deny-warnings app *.mjs",
     "prepare": "husky"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^7.0.0",
-    "@fortawesome/free-brands-svg-icons": "^7.0.0",
-    "@fortawesome/free-solid-svg-icons": "^7.0.0",
-    "@fortawesome/react-fontawesome": "^3.0.0",
-    "next": "^15.5.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "server-only": "^0.0.1",
-    "sharp": "^0.34.3"
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.7",
-    "@tailwindcss/postcss": "^4.1.12",
-    "@types/node": "^25.3.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "eslint": "^9.39.1",
-    "eslint-config-next": "15.5.12",
-    "eslint-config-prettier": "^10.1.8",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
-    "postcss": "^8.5.6",
-    "prettier": "^3.8.1",
-    "prettier-plugin-tailwindcss": "^0.7.2",
-    "tailwindcss": "^4.2.1",
-    "typescript": "^5.9.3"
+    "lint-staged": "^17.7.1",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "postcss": "^8.5.35",
+    "sirv-cli": "^3.0.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
   },
   "lint-staged": {
-    "**/*": "prettier --write --ignore-unknown"
+    "**/*": "oxfmt --write --no-error-on-unmatched-pattern"
   },
   "Transform": "AWS::Serverless-2016-10-31"
 }

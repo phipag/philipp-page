@@ -41,7 +41,7 @@ export default function Terrain({ children }: Readonly<{ children: React.ReactNo
             alt="Portrait of Philipp Page"
             placeholder="blur"
             sizes="220px"
-            priority
+            preload
           />
         </div>
 

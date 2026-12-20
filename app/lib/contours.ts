@@ -46,13 +46,11 @@ export const RELIEF = {
   ],
   lake: terrain.lake,
   levels: 23,
-  lines: terrain.lines.map(
-    ({ meters, closed, points }): ContourLine => ({
-      level: (meters - 420) / 20,
-      elevation: (meters - LAKE_HEIGHT) / (PEAK_HEIGHT - LAKE_HEIGHT),
-      major: meters % 100 === 0,
-      closed,
-      points,
-    }),
-  ),
+  lines: terrain.lines.map(({ meters, closed, points }): ContourLine => ({
+    level: (meters - 420) / 20,
+    elevation: (meters - LAKE_HEIGHT) / (PEAK_HEIGHT - LAKE_HEIGHT),
+    major: meters % 100 === 0,
+    closed,
+    points,
+  })),
 };

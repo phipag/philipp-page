@@ -1,0 +1,5 @@
+{
+  "printWidth": 120,
+  "sortTailwindcss": { "stylesheet": "./app/globals.css" },
+  "ignorePatterns": ["app/lib/zurich.json", "package-lock.json"]
+}

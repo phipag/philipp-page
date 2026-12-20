@@ -12,7 +12,7 @@ export default function ReadMore({ children }: Readonly<{ children: React.ReactN
     <div className="mt-2">
       <button
         type="button"
-        className="control -ml-3 cursor-pointer gap-2 text-sky-700"
+        className="-ml-3 control cursor-pointer gap-2 text-sky-700"
         aria-expanded={expanded}
         aria-controls={panelId}
         onClick={() => setExpanded((open) => !open)}
