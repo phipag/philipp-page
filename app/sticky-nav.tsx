@@ -67,13 +67,7 @@ export default function StickyNav() {
           <li aria-hidden="true" className="mx-2 hidden h-4 w-px bg-gray-200 sm:block" />
           {SOCIAL_LINKS.map((link) => (
             <li key={link.href} className="hidden sm:block">
-              <a
-                className="control w-10"
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${link.name} profile`}
-              >
+              <a className="control w-10" href={link.href} aria-label={`${link.name} profile`}>
                 <FontAwesomeIcon icon={link.icon} className="text-base" />
               </a>
             </li>

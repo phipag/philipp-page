@@ -10,7 +10,7 @@ export default function ContactCard() {
     <ul className="divide-y divide-gray-200">
       {SOCIAL_LINKS.map((link) => (
         <li key={link.name}>
-          <a href={link.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5 py-4">
+          <a href={link.href} className="group flex items-center gap-5 py-4">
             <FontAwesomeIcon
               icon={link.icon}
               className="w-6 text-xl text-gray-700 transition-colors duration-300 group-hover:text-sky-700"
@@ -25,7 +25,6 @@ export default function ContactCard() {
               icon={faArrowRight}
               className="-rotate-45 text-sm text-gray-600 transition-all duration-200 ease-(--ease-alpine) group-hover:text-sky-700 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 max-sm:ml-auto"
             />
-            <span className="sr-only">(opens in a new tab)</span>
           </a>
         </li>
       ))}
