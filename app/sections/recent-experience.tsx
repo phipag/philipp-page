@@ -18,9 +18,21 @@ export default function RecentExperience() {
         current
       >
         <p className={BODY}>
-          I joined the team as an AI Engineer in January 2026. I build agents that help developers work on software,
-          including open source projects. I was promoted to Senior AI Engineer in October 2026.
+          I build AI agents that automate parts of the software development lifecycle. I work with customers to bring
+          these agents into production, with a focus on security, reliability and evaluation. I joined the team as an AI
+          Engineer in January 2026 and was promoted to Senior AI Engineer in October 2026.
         </p>
+        <ReadMore>
+          <p className={BODY}>
+            I lead the technical work and write code alongside the team. We decide what an agent can access, when it can
+            act on its own and when it should ask for help.
+          </p>
+          <p className={BODY}>
+            One of my working principles is to measure everything. I use agent evaluations to check that agents behave
+            as intended and catch regressions before rolling out changes. I keep monitoring their behavior in
+            production.
+          </p>
+        </ReadMore>
       </TimelineEntry>
 
       <TimelineEntry
@@ -29,8 +41,12 @@ export default function RecentExperience() {
         icon={<FontAwesomeIcon icon={faAws} />}
       >
         <p className={BODY}>
-          I joined the <ExternalLink href="https://github.com/aws-powertools" text="Powertools for AWS Lambda team" />{" "}
-          to work on open source tools for developers building serverless applications.
+          I led development of{" "}
+          <ExternalLink
+            href="https://github.com/aws-powertools/powertools-lambda-java"
+            text="Powertools for AWS Lambda (Java)"
+          />
+          , an open source project that helps developers build serverless applications.
         </p>
       </TimelineEntry>
 

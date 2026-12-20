@@ -14,7 +14,7 @@ config.autoAddCss = false;
 export const metadata: Metadata = {
   title: "Philipp Page",
   description:
-    "Senior AI Engineer at AWS in Zürich. I build AI agents for software developers and lead Powertools for AWS Lambda (Java).",
+    "Senior AI Engineer at AWS in Zürich. I build and run AI agents in production, with a focus on software engineering, security and reliability.",
 };
 
 export const viewport: Viewport = {
