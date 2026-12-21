@@ -42,8 +42,15 @@
       pointer-events: none;
       opacity: 0;
       scale: 0.9;
-      transition-duration: 300ms;
-      transition-timing-function: ease-in-out;
+    }
+
+    @supports not (overlay: auto) {
+      display: block;
+      transition-property: opacity, scale, visibility;
+
+      &:not(:popover-open) {
+        visibility: hidden;
+      }
     }
 
     @starting-style {
