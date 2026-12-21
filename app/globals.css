@@ -30,22 +30,22 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .summit-postcard {
-    opacity: 0;
-    scale: 0.94;
+  .photo-popover {
     transition:
-      opacity 140ms ease-out,
-      scale 160ms ease-in,
-      display 160ms allow-discrete,
-      overlay 160ms allow-discrete;
+      opacity 180ms,
+      scale 300ms,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+    transition-timing-function: var(--ease-alpine);
 
-    &:popover-open {
-      opacity: 1;
-      scale: 1;
-      transition-duration: 180ms, 300ms, 300ms, 300ms;
-      transition-timing-function: var(--ease-alpine);
+    &:not(:popover-open) {
+      pointer-events: none;
+      opacity: 0;
+      scale: 0.9;
+    }
 
-      @starting-style {
+    @starting-style {
+      &:popover-open {
         opacity: 0;
         scale: 0.9;
       }
