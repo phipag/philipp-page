@@ -28,3 +28,27 @@
     @apply bg-sky-100;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .summit-postcard {
+    opacity: 0;
+    scale: 0.94;
+    transition:
+      opacity 140ms ease-out,
+      scale 160ms ease-in,
+      display 160ms allow-discrete,
+      overlay 160ms allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+      scale: 1;
+      transition-duration: 180ms, 300ms, 300ms, 300ms;
+      transition-timing-function: var(--ease-alpine);
+
+      @starting-style {
+        opacity: 0;
+        scale: 0.9;
+      }
+    }
+  }
+}

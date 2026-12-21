@@ -14,7 +14,6 @@ export default function Terrain({ children }: Readonly<{ children: React.ReactNo
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
   const northRef = useRef<HTMLSpanElement>(null);
-
   const summitRef = useRef<HTMLDivElement>(null);
   const postcardRef = useRef<HTMLElement>(null);
 
@@ -81,7 +80,7 @@ export default function Terrain({ children }: Readonly<{ children: React.ReactNo
             id="uetliberg"
             popover="auto"
             aria-labelledby="summit-title"
-            className="fixed inset-auto top-1/2 left-1/2 m-0 max-h-[calc(100svh-2rem)] w-[min(21rem,100vw-2rem)] -translate-1/2 overflow-y-auto rounded-[2rem] bg-white shadow-[0_16px_56px_-12px_#0f172a66] ring-1 ring-black/10 md:top-[clamp(min(50svh,14rem),var(--peak-y),100svh-14rem)] md:left-[min(calc(var(--peak-x)+6rem),100vw-22rem)] md:translate-x-0"
+            className="summit-postcard fixed inset-auto top-1/2 left-1/2 m-0 max-h-[calc(100svh-2rem)] w-[min(21rem,100vw-2rem)] -translate-1/2 overflow-y-auto rounded-[2rem] bg-white shadow-[0_16px_56px_-12px_#0f172a66] ring-1 ring-black/10 md:top-[clamp(min(50svh,14rem),var(--peak-y),100svh-14rem)] md:left-[min(calc(var(--peak-x)+6rem),100vw-22rem)] md:origin-left md:translate-x-0"
           >
             <Image
               src={uetliberg}
