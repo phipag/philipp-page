@@ -66,7 +66,7 @@ export default function Terrain({ children }: Readonly<{ children: React.ReactNo
             type="button"
             popoverTarget="uetliberg"
             aria-label="View Uetliberg"
-            className="absolute top-(--peak-y) left-(--peak-x) h-11 w-26 -translate-x-5 -translate-y-1/2 cursor-pointer rounded-full hover:bg-sky-500/10 focus-visible:bg-sky-500/10"
+            className="absolute top-(--peak-y) left-(--peak-x) h-11 w-26 -translate-x-5 -translate-y-1/2 cursor-pointer rounded-full hover:bg-sky-500/10 focus-visible:bg-sky-500/10 active:bg-sky-700/20"
           />
           <PhotoPopover
             id="uetliberg"

@@ -27,7 +27,7 @@ export default function PhotoPopover({ id, title, image, alt, children, classNam
         popoverTarget={id}
         popoverTargetAction="hide"
         aria-label="Close"
-        className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full bg-black/55 text-lg text-white ring-1 ring-white/30 backdrop-blur-xl ring-inset hover:bg-black/75"
+        className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full bg-black/55 text-lg text-white ring-1 ring-white/30 backdrop-blur-xl ring-inset hover:bg-black/75 active:bg-black/90 motion-safe:transition-[background-color,scale] motion-safe:duration-150 motion-safe:active:scale-95"
       >
         <FontAwesomeIcon icon={faXmark} />
       </button>
