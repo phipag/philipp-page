@@ -12,7 +12,12 @@ const MAX_TILT = (62 * Math.PI) / 180;
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-export function createRenderer(context: CanvasRenderingContext2D, portrait: HTMLElement, north: HTMLElement) {
+export function createRenderer(
+  context: CanvasRenderingContext2D,
+  portrait: HTMLElement,
+  north: HTMLElement,
+  summit: HTMLElement,
+) {
   const { canvas } = context;
   const { office, peaks, lake, unitsPerKm } = relief;
   const cameraDistance = 20 * unitsPerKm;
@@ -201,6 +206,10 @@ export function createRenderer(context: CanvasRenderingContext2D, portrait: HTML
         project(peak.x, peak.y, peak.elevation * lift, grid, 0);
         const px = grid[0];
         const py = grid[1];
+        if (peak.name === "Uetliberg") {
+          summit.style.setProperty("--peak-x", `${px}px`);
+          summit.style.setProperty("--peak-y", `${py}px`);
+        }
         context.beginPath();
         context.moveTo(px, py - 6);
         context.lineTo(px + 6, py + 4);
