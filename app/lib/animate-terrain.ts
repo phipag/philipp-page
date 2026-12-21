@@ -9,10 +9,11 @@ export function animateTerrain(
   canvas: HTMLCanvasElement,
   portrait: HTMLElement,
   north: HTMLElement,
+  summit: HTMLElement,
 ) {
   const context = canvas.getContext("2d");
   if (!context) return;
-  const renderer = createRenderer(context, portrait, north);
+  const renderer = createRenderer(context, portrait, north, summit);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(pointer: fine)");
 
