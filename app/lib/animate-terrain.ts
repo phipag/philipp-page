@@ -31,6 +31,10 @@ export function animateTerrain(
     const span = rect.height - renderer.height;
     target = span > 0 ? clamp(-rect.top / span) : 0;
     visible = rect.bottom > 0 && rect.top < window.innerHeight;
+
+    if (rect.bottom < renderer.height) {
+      summit.querySelector<HTMLElement>(":popover-open")?.hidePopover();
+    }
   };
 
   const tick = (now: number) => {
