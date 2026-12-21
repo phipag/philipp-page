@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import philippPageProfilePicture from "../../public/images/philipp-page.jpeg";
+import uetliberg from "../../public/images/uetliberg.webp";
 import { animateTerrain } from "../lib/animate-terrain";
 
 export default function Terrain({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -80,9 +81,14 @@ export default function Terrain({ children }: Readonly<{ children: React.ReactNo
             id="uetliberg"
             popover="auto"
             aria-labelledby="summit-title"
-            className="fixed inset-auto top-1/2 left-1/2 m-0 max-h-[calc(100svh-2rem)] w-[min(21rem,100vw-2rem)] -translate-1/2 overflow-y-auto rounded-[2rem] bg-black shadow-[0_16px_56px_-12px_#0f172a66] ring-1 ring-black/10 md:top-[clamp(min(50svh,14rem),var(--peak-y),100svh-14rem)] md:left-[min(calc(var(--peak-x)+6rem),100vw-22rem)] md:translate-x-0"
+            className="fixed inset-auto top-1/2 left-1/2 m-0 max-h-[calc(100svh-2rem)] w-[min(21rem,100vw-2rem)] -translate-1/2 overflow-y-auto rounded-[2rem] bg-white shadow-[0_16px_56px_-12px_#0f172a66] ring-1 ring-black/10 md:top-[clamp(min(50svh,14rem),var(--peak-y),100svh-14rem)] md:left-[min(calc(var(--peak-x)+6rem),100vw-22rem)] md:translate-x-0"
           >
-            <Image src={philippPageProfilePicture} alt="Philipp Page" sizes="336px" className="w-full" />
+            <Image
+              src={uetliberg}
+              alt="Philipp Page on Uetliberg above Lake Zürich"
+              sizes="336px"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
             <button
               type="button"
               popoverTarget="uetliberg"
@@ -92,7 +98,7 @@ export default function Terrain({ children }: Readonly<{ children: React.ReactNo
             >
               <FontAwesomeIcon icon={faXmark} />
             </button>
-            <div className="relative mx-2.5 -mt-16 mb-2.5 rounded-[1.4rem] bg-white/85 px-5 py-4 text-gray-900 ring-1 ring-white/75 backdrop-blur-xl backdrop-saturate-150 ring-inset">
+            <div className="relative mx-2.5 mt-64 mb-2.5 rounded-[1.4rem] bg-white/85 px-5 py-4 text-gray-900 ring-1 ring-white/75 backdrop-blur-xl backdrop-saturate-150 ring-inset contrast-more:bg-white [@media(prefers-reduced-transparency:reduce)]:bg-white">
               <h2 id="summit-title" className="font-display text-xl font-semibold tracking-tight">
                 Uetliberg
               </h2>
