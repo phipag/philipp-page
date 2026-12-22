@@ -19,6 +19,7 @@ export function createRenderer(
   summit: HTMLElement,
 ) {
   const { canvas } = context;
+  const linkColor = getComputedStyle(canvas).getPropertyValue("--color-sky-700").trim();
   const { office, peaks, lake, unitsPerKm } = relief;
   const cameraDistance = 20 * unitsPerKm;
   const longest = relief.lines.reduce((max, line) => Math.max(max, line.points.length), 0);
@@ -206,7 +207,8 @@ export function createRenderer(
         project(peak.x, peak.y, peak.elevation * lift, grid, 0);
         const px = grid[0];
         const py = grid[1];
-        if (peak.name === "Uetliberg") {
+        const clickable = peak.name === "Uetliberg";
+        if (clickable) {
           summit.style.setProperty("--peak-x", `${px}px`);
           summit.style.setProperty("--peak-y", `${py}px`);
         }
@@ -222,7 +224,7 @@ export function createRenderer(
         context.fill();
         const left = peak.labelSide === "left";
         context.textAlign = left ? "right" : "left";
-        label(peak.name, px + (left ? -11 : 11), py, "#1f2937");
+        label(peak.name, px + (left ? -11 : 11), py, clickable ? linkColor : "#1f2937");
       }
 
       project(office.x + unitsPerKm * 1.29, office.y + unitsPerKm * 1.33, 0, grid, 0);
