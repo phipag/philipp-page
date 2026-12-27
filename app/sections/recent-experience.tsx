@@ -36,7 +36,7 @@ export default function RecentExperience() {
       </TimelineEntry>
 
       <TimelineEntry
-        title="SA Engineer, Amazon Web Services"
+        title="Solutions Architecture Engineer, Amazon Web Services"
         date="December 2024 – January 2026"
         icon={<FontAwesomeIcon icon={faAws} />}
       >
@@ -73,7 +73,7 @@ export default function RecentExperience() {
       </TimelineEntry>
 
       <TimelineEntry
-        title="Student Research Assistant, University of Cologne"
+        title="Research Assistant, University of Cologne"
         date="February 2022 – August 2022"
         icon={<FontAwesomeIcon icon={faUniversity} />}
       >
@@ -101,7 +101,7 @@ export default function RecentExperience() {
       </TimelineEntry>
 
       <TimelineEntry
-        title="Consultant and Product Owner, Hanseatic Consulting"
+        title="Freelance Software Engineer"
         date="March 2018 – November 2021"
         icon={<FontAwesomeIcon icon={faChalkboardTeacher} />}
       >
