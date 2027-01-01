@@ -18,9 +18,9 @@ export default function RecentExperience() {
         current
       >
         <p className={BODY}>
-          I build AI agents that automate parts of the software development lifecycle. I work with customers to bring
-          these agents into production, with a focus on security, reliability and evaluation. I joined the team as an AI
-          Engineer in January 2026 and was promoted to Senior AI Engineer in October 2026.
+          I lead development of an internal AI system for AWS field teams. I also work with customers to integrate
+          autonomous agents into their software development workflows. I joined the team as an AI Engineer and was
+          promoted to Senior AI Engineer in October 2026.
         </p>
         <ReadMore>
           <p className={BODY}>
@@ -28,9 +28,9 @@ export default function RecentExperience() {
             act on its own and when it should ask for help.
           </p>
           <p className={BODY}>
-            One of my working principles is to measure everything. I use agent evaluations to check that agents behave
-            as intended and catch regressions before rolling out changes. I keep monitoring their behavior in
-            production.
+            One of my working principles is to measure everything. I use A/B tests and model evaluations to catch
+            regressions before rolling out changes and monitor how agents behave in production. We close the feedback
+            loop by automatically feeding user feedback directly into our engineering backlog.
           </p>
         </ReadMore>
       </TimelineEntry>
@@ -41,13 +41,33 @@ export default function RecentExperience() {
         icon={<FontAwesomeIcon icon={faAws} />}
       >
         <p className={BODY}>
-          I led development of{" "}
+          I created the{" "}
+          <ExternalLink
+            href="https://github.com/aws/aws-durable-execution-sdk-java"
+            text="Lambda Durable Functions Java SDK"
+          />{" "}
+          and led development of{" "}
           <ExternalLink
             href="https://github.com/aws-powertools/powertools-lambda-java"
             text="Powertools for AWS Lambda (Java)"
           />
-          , an open source project that helps developers build serverless applications.
+          .
         </p>
+        <ReadMore>
+          <p className={BODY}>
+            I designed and shipped the first release of the SDK. It lets Java developers orchestrate workflows that can
+            resume after an interruption, including agentic workflows with human-in-the-loop steps.
+          </p>
+          <p className={BODY}>
+            I led the release of{" "}
+            <ExternalLink
+              href="https://aws.amazon.com/blogs/compute/introducing-v2-of-powertools-for-aws-lambda-java/"
+              text="Powertools for AWS Lambda (Java) v2"
+            />
+            , the first major release since 2020. Usage grew fourfold. I added GraalVM native image support, which
+            reduced cold-start latency by up to 76.5% at the 95th percentile.
+          </p>
+        </ReadMore>
       </TimelineEntry>
 
       <TimelineEntry
@@ -61,13 +81,13 @@ export default function RecentExperience() {
         </p>
         <ReadMore>
           <p className={BODY}>
-            I wrote software that connects AWS data centers to{" "}
-            <ExternalLink href="https://aws.amazon.com/edge/" text="edge networks" />, including customers’ own data
-            centers.
+            I designed a distributed monitoring system for the{" "}
+            <ExternalLink href="https://aws.amazon.com/edge/" text="edge networks" /> that power AWS Outposts,
+            connecting AWS data centers to customers’ own infrastructure.
           </p>
           <p className={BODY}>
-            I worked in Python, TypeScript, Java and Rust. We used AWS CDK to manage infrastructure across Lambda, ECS,
-            SQS and CloudWatch.
+            I also worked on the performance and reliability of our services, from debugging memory leaks in TCP
+            connection pools to designing distributed caching strategies and circuit breakers.
           </p>
         </ReadMore>
       </TimelineEntry>
@@ -78,7 +98,8 @@ export default function RecentExperience() {
         icon={<FontAwesomeIcon icon={faUniversity} />}
       >
         <p className={BODY}>
-          I studied electric vehicle charging and electricity markets. My coauthors and I published{" "}
+          I built a generative model to simulate electric vehicle charging behavior in electricity markets. My coauthors
+          and I published{" "}
           <ExternalLink
             href="https://doi.org/10.1007/978-3-031-39707-3_2"
             text="Modeling a Customer Population in Power TAC: Electric Vehicle Chargers"
@@ -87,15 +108,13 @@ export default function RecentExperience() {
         </p>
         <ReadMore>
           <p className={BODY}>
-            I built a model for <ExternalLink href="https://powertac.org/" text="Power TAC" /> that simulates when
-            drivers charge their cars, how long they stay plugged in and how much energy they need. I fit a conditional
-            Gaussian mixture model to open data so the simulation could generate realistic sessions for each hour of the
-            day.
+            The model simulates when drivers plug in their cars, how long they stay connected and how much energy they
+            need. I trained a conditional Gaussian mixture model in Python using publicly available charging data.
           </p>
           <p className={BODY}>
-            Power TAC had to generate thousands of events quickly. I chose a Gaussian mixture because I could calculate
-            the conditional distributions directly. I implemented the model in Java with Spring, and the 2022
-            competition used it to simulate 10,000 chargers.
+            I implemented a sampling algorithm that generates 10,000 realistic charging sessions in 7 milliseconds and
+            built a Java interface to integrate the model into{" "}
+            <ExternalLink href="https://powertac.org/" text="Power TAC" />.
           </p>
         </ReadMore>
       </TimelineEntry>
@@ -106,13 +125,15 @@ export default function RecentExperience() {
         icon={<FontAwesomeIcon icon={faChalkboardTeacher} />}
       >
         <p className={BODY}>
-          I joined <ExternalLink href="https://hanseaticconsulting.de" text="Hanseatic Consulting" /> as a consultant
-          and later led a team and took on product ownership.
+          I built and maintained an online learning platform and developed desktop software to automate aviation audits.
         </p>
         <ReadMore>
           <p className={BODY}>
-            I led development of an online learning platform for an aerospace client using React and Laravel. I
-            automated deployments to Google Kubernetes Engine as the platform grew to nearly 10,000 customers.
+            I built the learning platform with React and Laravel and automated deployments to Google Kubernetes Engine.
+          </p>
+          <p className={BODY}>
+            For the auditing software, I worked with academic experts to understand how aviation audits are conducted
+            and automated the process from start to finish.
           </p>
         </ReadMore>
       </TimelineEntry>
