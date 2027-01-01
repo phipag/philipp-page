@@ -46,7 +46,7 @@ export default function RecentExperience() {
             href="https://github.com/aws/aws-durable-execution-sdk-java"
             text="Lambda Durable Functions Java SDK"
           />{" "}
-          and led development of{" "}
+          and led the development of{" "}
           <ExternalLink
             href="https://github.com/aws-powertools/powertools-lambda-java"
             text="Powertools for AWS Lambda (Java)"
