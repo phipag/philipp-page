@@ -65,7 +65,7 @@ export default function RecentExperience() {
               text="Powertools for AWS Lambda (Java) v2"
             />
             , the first major release since 2020. Usage grew fourfold. I added GraalVM native image support, which
-            reduced cold-start latency by up to 76.5% at the 95th percentile.
+            reduced cold-start latency by up to 67.7% at the 95th percentile.
           </p>
         </ReadMore>
       </TimelineEntry>
