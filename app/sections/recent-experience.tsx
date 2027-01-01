@@ -18,7 +18,7 @@ export default function RecentExperience() {
         current
       >
         <p className={BODY}>
-          I lead development of an internal AI system for AWS field teams. I also work with customers to integrate
+          I lead the development of an internal AI system for AWS field teams. I also work with customers to integrate
           autonomous agents into their software development workflows. I joined the team as an AI Engineer and was
           promoted to Senior AI Engineer in October 2026.
         </p>
